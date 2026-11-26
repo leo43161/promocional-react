@@ -4,7 +4,7 @@ import { generateSlug, languages } from '@/utils';
 import { idListList } from '@/data/listas';
 
 
-export default function ItemLista({ articulo, right = false }) {
+export default function ItemLista({ articulo, right = false }) { 
     const listOfLists = idListList();
     const imageBaseUrl = process.env.URL_IMG || '';
     const { idArticulo, nombre, imagen, imagenMovil, copete, idioma } = articulo;
