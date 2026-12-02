@@ -6,7 +6,7 @@ import {
     User, Phone, Mail, Globe, Mountain, Bus, ArrowRight, ArrowLeft,
     Hotel, Star, Wifi, Car, Coffee, Waves, Tv, Wind, ChefHat, Trees, Baby,
     Instagram, Facebook, Link as LinkIcon, List, Info, MessageCircle, ExternalLink,
-    ChevronDown, ChevronUp
+    ChevronDown, ChevronUp, Ticket, TicketPercent
 } from 'lucide-react';
 import { generateSlug } from '@/utils';
 import ReactMarkdown from 'react-markdown';
@@ -228,6 +228,75 @@ function SearchList({ data }) {
             <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory">
                 {items.map((it) => <ContentCard key={it.idArticulo || it.id} item={it} />)}
             </div>
+        </AssistantShell>
+    );
+}
+
+/**
+ * Tarjeta de cupón Wayki Promo (mismo formato que GET /promociones).
+ * imagen_url ya viene como link completo a tucumanturismo.gob.ar, por eso no pasa por imgUrl().
+ */
+function CouponCard({ coupon }) {
+    const disponibles = Number(coupon.cupos_disponibles);
+    const totales = Number(coupon.cupos_totales);
+    // Quedan pocos: 10 o menos, o menos del 20% del total
+    const pocos = disponibles <= 10 || (totales > 0 && disponibles / totales < 0.2);
+    return (
+        <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col min-w-45 max-w-50 shrink-0 snap-start h-full">
+            <div className="relative aspect-square bg-stone-100 overflow-hidden">
+                {coupon.imagen_url ? (
+                    <img src={coupon.imagen_url} alt={coupon.titulo} loading="lazy" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; }} />
+                ) : (
+                    <div className="w-full h-full bg-linear-to-br from-secondary/10 to-primary/10 flex items-center justify-center">
+                        <TicketPercent className="w-8 h-8 text-secondary/30" />
+                    </div>
+                )}
+                {coupon.descuento_visual && (
+                    <span className="absolute top-2 left-2 bg-primary text-white text-[13px] font-bold px-2.5 py-0.5 rounded-full shadow-md">
+                        {coupon.descuento_visual}
+                    </span>
+                )}
+            </div>
+            <div className="py-2 px-2.5 flex flex-col gap-1 flex-1">
+                <p className="md:text-[15px]/5 font-bold text-lg text-gray-800 line-clamp-2">{coupon.titulo}</p>
+                {coupon.comercio?.nombre && (
+                    <p className="text-[12px] text-gray-600 line-clamp-1">{coupon.comercio.nombre}</p>
+                )}
+                <div className="mt-auto pt-1.5 flex flex-col gap-1">
+                    {coupon.comercio?.lugar && (
+                        <div className="flex items-center gap-1 text-[11px] text-gray-700 font-semibold">
+                            <MapPin className="w-3 h-3 shrink-0" />
+                            <span className="truncate">{coupon.comercio.lugar}</span>
+                        </div>
+                    )}
+                    {coupon.fecha_hasta && (
+                        <div className="flex items-center gap-1 text-[11px] text-secondary font-semibold">
+                            <Calendar className="w-3 h-3 shrink-0" />
+                            <span>Hasta el {fmtDate(coupon.fecha_hasta)}</span>
+                        </div>
+                    )}
+                    {Number.isFinite(disponibles) && (
+                        <div className={`flex items-center gap-1 text-[11px] font-semibold ${pocos ? 'text-orange-600' : 'text-gray-500'}`}>
+                            <Ticket className="w-3 h-3 shrink-0" />
+                            <span>Quedan {disponibles}{totales ? ` de ${totales}` : ''}{pocos ? ' · ¡pocos!' : ''}</span>
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+/** Cupones de descuento Wayki Promo (coupons-data) */
+function CouponsList({ data }) {
+    const items = data?.resultados || [];
+    if (!items.length) return null;
+    return (
+        <AssistantShell icon={<TicketPercent className="w-3.5 h-3.5" />} label="Cupones de descuento">
+            <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-gray-200 items-stretch">
+                {items.map((c) => <CouponCard key={c.id} coupon={c} />)}
+            </div>
+            <p className="text-[11px] text-gray-500 mt-1 mb-1">Sacá el cupón gratis en la app Wayki Promo y presentalo en el comercio.</p>
         </AssistantShell>
     );
 }
@@ -1018,6 +1087,7 @@ function AssistantShell({ children, icon, label }) {
  *   destinations-data           → DestinationsList
  *   products-data               → ProductsList
  *   search-data                 → SearchList
+ *   coupons-data                → CouponsList (cupones Wayki Promo)
  *
  * Props:
  *   response: { role, type, content?, data? }
@@ -1068,6 +1138,9 @@ function ToolsChat({ response, isLast }) {
             console.log('ListSearchData content:', content);
             console.log('ListSearchData data:', data);
             return <ListSearchData data={data || content} />;
+
+        case 'coupons-data':
+            return <CouponsList data={data || content} />;
 
         // ── Delimitadores (ignorar silenciosamente) ────────
         case 'start':
