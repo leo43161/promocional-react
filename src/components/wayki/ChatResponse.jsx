@@ -73,6 +73,7 @@ export default function ChatResponse({ messages, response, setChatCacheResp, isL
                     case 'guides-data':
                     case 'transport-data':
                     case 'list-search-data':
+                    case 'coupons-data':
                         setChat((prev) => [...prev, { role: 'assistant', type: msj.type, data: msj.data }]);
                         break;
 
