@@ -91,7 +91,7 @@ export default function Index() {
       </div>
       {/* Aqui, quiero agregar un carousel de imagenes responsive, con imagen en mobile y desktop, haz un componente que me permita cargar un array de objetos con las imagenes y los links, que tenga un recorrido automatico hacia la derecha, con una duracion de 5 segundos, configurable. */}
       <div className='mt-0 mb-0'>
-        <CarouselImages
+       {/* <CarouselImages
         /*slides={[
             {
               desktop: `${process.env.URL_LOCAL_SERVER}${process.env.URL_LOCAL}/images/banners/tafi-banner.jpeg`,
@@ -109,9 +109,9 @@ export default function Index() {
               target: "_blank",
               rel: "noopener noreferrer"
             } */
-          ]}*/
-         /* interval={4000}*/
-        />
+          ]}
+         interval={4000}*/
+        />*/}
       </div>
       {/* <div>
         <EventosHomeSmall />
