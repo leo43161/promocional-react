@@ -92,7 +92,7 @@ export default function Index() {
       {/* Aqui, quiero agregar un carousel de imagenes responsive, con imagen en mobile y desktop, haz un componente que me permita cargar un array de objetos con las imagenes y los links, que tenga un recorrido automatico hacia la derecha, con una duracion de 5 segundos, configurable. */}
       <div className='mt-0 mb-0'>
         <CarouselImages
-          slides={[
+        /*slides={[
             {
               desktop: `${process.env.URL_LOCAL_SERVER}${process.env.URL_LOCAL}/images/banners/tafi-banner.jpeg`,
               mobile: `${process.env.URL_LOCAL_SERVER}${process.env.URL_LOCAL}/images/banners/tafi-banner-m.jpeg`,
@@ -100,7 +100,7 @@ export default function Index() {
               href: "https://www.tucumanturismo.gob.ar/articulos/articulo/721/tafi-del-valle",
               target: "_blank",
               rel: "noopener noreferrer"
-            },
+            },*/
             /* {
               desktop: `${process.env.URL_LOCAL_SERVER}${process.env.URL_LOCAL}/images/banners/mes-turismo.jpg`,
               mobile: `${process.env.URL_LOCAL_SERVER}${process.env.URL_LOCAL}/images/banners/mes-turismo-mobile.jpg`,
@@ -109,8 +109,8 @@ export default function Index() {
               target: "_blank",
               rel: "noopener noreferrer"
             } */
-          ]}
-          interval={4000}
+          ]}*/
+         /* interval={4000}*/
         />
       </div>
       {/* <div>
