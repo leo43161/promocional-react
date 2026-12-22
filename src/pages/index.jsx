@@ -74,10 +74,27 @@ export default function Index() {
           </a>*/}
           
           {/* <a href="https://www.tucumanturismo.gob.ar/short/calinvierno" target="_blank" rel="noopener noreferrer" className='group'> */}
-            <ResponsiveVideo
-              desktopSrc="video/Verano_Tucuman_Tiene_Todo.mp4"
-              mobileSrc="video/Verano_Tucuman_Tiene_Todo_M.mp4"
-            />
+            <div className='relative'>
+          <ResponsiveVideo
+            desktopSrc="video/Verano_Tucuman_Tiene_Todo.mp4"
+            mobileSrc="video/Verano_Tucuman_Tiene_Todo_M.mp4"
+          />
+
+          <a
+            href="https://www.tucumanturismo.gob.ar/public/pdf/Verano-2027-Tucuman.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+            className="group absolute bottom-4 left-1/2 -translate-x-1/2 md:left-4 md:translate-x-0 z-10 bg-secondary hover:bg-primary transition-colors duration-300 px-4 py-2 md:text-xl text-sm text-white font-bold flex items-center gap-2 whitespace-nowrap shadow-lg rounded"
+          >
+            <Download size={20} />
+            <span>
+              {isEnglish
+                ? 'Download the summer calendar here'
+                : 'Descargá aquí el calendario de verano'}
+            </span>
+          </a>
+        </div>
             {/* <div className='absolute md:bottom-4 bottom-4 md:left-4 left-2 translate-x-1/2 md:translate-x-0 bg-secondary group-hover:bg-primary animate-nudge group-hover:animate-none transition-colors duration-300 px-4 py-2 md:text-xl text-sm text-white font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-lg'>
               <Download size={20} />
               <span>{isEnglish ? 'Winter Activities Calendar' : 'Calendario de Actividades de Invierno'} </span>
