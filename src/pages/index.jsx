@@ -61,22 +61,22 @@ export default function Index() {
       <div className='mb-0'>
         {/* <a href="https://www.tucumanturismo.gob.ar/files/Actividades-Invierno-2025-TucumanTieneTodo.pdf" target="_blank" rel="noopener noreferrer" className='hidden'>
           <ResponsiveVideo
-            desktopSrc="video/Tucuman_Tiene_Todo_INV.mp4"
-            mobileSrc="video/Tucuman_Tiene_Todo_M_INV.mp4"
+            desktopSrc="video/Verano_Tucuman_Tiene_Todo.mp4"
+            mobileSrc="video/Verano_Tucuman_Tiene_Todo_M.mp4"
           />
         </a> */}
         <div className='relative'>
           {/* <a href="https://www.tucumanturismo.gob.ar/short/actverano2026" target="_blank" rel="noopener noreferrer">
             <ResponsiveVideo
-              desktopSrc="video/Tucuman_Tiene_Todo_Verano.mp4"
-              mobileSrc="video/Tucuman_Tiene_Todo_Verano_M.mp4"
+              desktopSrc="video/Verano_Tucuman_Tiene_Todo.mp4"
+              mobileSrc="video/Verano_Tucuman_Tiene_Todo_M.mp4"
             />
           </a>*/}
           
           {/* <a href="https://www.tucumanturismo.gob.ar/short/calinvierno" target="_blank" rel="noopener noreferrer" className='group'> */}
             <ResponsiveVideo
-              desktopSrc="video/Tucuman_Tiene_Todo.mp4"
-              mobileSrc="video/Tucuman_Tiene_Todo_M.mp4"
+              desktopSrc="video/Verano_Tucuman_Tiene_Todo.mp4"
+              mobileSrc="video/Verano_Tucuman_Tiene_Todo_M.mp4"
             />
             {/* <div className='absolute md:bottom-4 bottom-4 md:left-4 left-2 translate-x-1/2 md:translate-x-0 bg-secondary group-hover:bg-primary animate-nudge group-hover:animate-none transition-colors duration-300 px-4 py-2 md:text-xl text-sm text-white font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-lg'>
               <Download size={20} />
